@@ -1,0 +1,35 @@
+name: Reproduction submission
+description: Submit a reproduction for the machine gate and one human review.
+title: "[Rp] <original paper title>"
+labels: ["submission", "gate: pending"]
+body:
+  - type: input
+    id: repo
+    attributes: {label: Repository URL, placeholder: "https://github.com/owner/repo"}
+    validations: {required: true}
+  - type: input
+    id: commit
+    attributes: {label: Commit SHA (full), description: The exact commit to review.}
+    validations: {required: true}
+  - type: input
+    id: original
+    attributes: {label: Original paper DOI}
+    validations: {required: true}
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI assistance
+      options: ["None", "Code", "Prose", "Code and prose"]
+    validations: {required: true}
+  - type: textarea
+    id: disclosure
+    attributes: {label: How AI was used, description: A few sentences. A human author owns the conclusions.}
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: The repository meets docs/submission-contract.md at this commit.
+          required: true
+        - label: I will review one other submission.
+          required: true
