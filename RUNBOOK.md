@@ -21,7 +21,8 @@ depends on one person.
 2. Settings → Variables: `JOURNAL_MODE` = `dev`.
 3. Create the labels: `submission`, `demo`, `invited`, `triage`, `needs-fix`,
    `attention`, `gate`, `ai-review`, `human-review`, `accepted`, `published`.
-4. Settings → Pages: source "GitHub Actions". Publish a release to deploy.
+4. Settings → Pages: source "GitHub Actions". Settings → Environments →
+   github-pages: allow tags matching `v*` to deploy. Publish a release to deploy.
 5. Zenodo: create a community, a token with deposit rights, and add it as the
    `ZENODO_TOKEN` secret. Test against sandbox.zenodo.org first.
 6. Put the editors' GitHub logins in `EDITORS`.
