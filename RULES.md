@@ -40,6 +40,14 @@ GPUs, or more than about 6 hours of CI time.
    off on a paper they wrote.
 4. The bot deposits the article on Zenodo and lists it on the site.
 
+## Review is open
+
+Everything happens in public, on the submission issue: the bot checks, the AI
+review, your answers, other reviewers' comments and the editor's decision,
+including "not accepted". Nothing is reviewed behind closed doors, and the
+record stays up whatever the outcome. Submitting means you agree to this:
+submit a paper, then defend it. Keep it about the work, not the people.
+
 ## Limits
 
 One submission per author per month. Each submitter reviews one other

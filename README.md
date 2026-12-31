@@ -18,7 +18,8 @@ author owns the conclusions.
 
 ## This repo is the journal's back end
 
-Everything that isn't a published article happens here, in public:
+Everything that isn't a published article happens here, in public. There are
+no closed-door reviews: submit a paper here, then defend it.
 
 - **Submissions are screened here.** Each submission is an issue. Bots check the
   form, the manifest, the licence and every DOI, read your own CI run at the
