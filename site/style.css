@@ -1,6 +1,5 @@
 /* still-runs site styles, shared by every page */
-:root { --ink: #191919; --paper: #fbfaf7; --accent: #f47230; --muted: #6b6b6b; --rule: #d9d6cf; }
-@media (prefers-color-scheme: dark) { :root { --ink: #ecebe8; --paper: #151515; --muted: #a3a3a3; --rule: #333; } }
+:root { color-scheme: dark; --ink: #ecebe8; --paper: #151515; --accent: #f47230; --muted: #a3a3a3; --rule: #333; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink);
        font: 17px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
