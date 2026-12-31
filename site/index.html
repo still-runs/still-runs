@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>still-runs: does the old code still run?</title>
+<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace, black-and-white page with an orange accent, explaining the submit, triage, gate, AI review, sign-off and publish steps, with a terminal-style demo of the gate.">
+<meta name="description" content="A machine-first journal for reproductions of scientific code. Machines check; one named human signs off; DOIs on Zenodo.">
+<style>
+  :root { --ink: #191919; --paper: #fbfaf7; --accent: #f47230; --muted: #6b6b6b; --rule: #d9d6cf; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ecebe8; --paper: #151515; --muted: #a3a3a3; --rule: #333; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 17px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  .banner { border: 2px solid var(--accent); padding: .6rem .9rem; margin-bottom: 2.5rem; font-size: .9rem; }
+  .banner b { color: var(--accent); }
+  h1 { font-size: clamp(2.6rem, 9vw, 4.5rem); line-height: 1; margin: 0 0 .4rem; letter-spacing: -.03em; }
+  h1 .cursor { color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { h1 .cursor { animation: none; } }
+  .tag { font-size: 1.25rem; margin: 0 0 2.5rem; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .12em; border-top: 1px solid var(--rule);
+       padding-top: 1.2rem; margin: 2.5rem 0 1rem; }
+  ol.steps { padding-left: 1.4rem; } ol.steps li { margin: .35rem 0; }
+  .who { color: var(--muted); }
+  pre { background: var(--ink); color: var(--paper); padding: 1rem; overflow-x: auto; font-size: .85rem; line-height: 1.45; }
+  pre .ok { color: #7fd67f; } pre .fix { color: var(--accent); }
+  ul.articles { list-style: none; padding: 0; } ul.articles li { margin: 0 0 1rem; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  a:hover { color: var(--accent); }
+  footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="banner"><b>In development.</b> Not open for submissions yet. Pilot with invited authors from February 2027.</div>
+
+  <h1>still-runs<span class="cursor" aria-hidden="true">_</span></h1>
+  <p class="tag">Does the old code still run?</p>
+
+  <p>A journal for reproductions of scientific code. Take a published paper and its code, rerun it today, and write up what came out the same and what didn't.</p>
+  <p>Machines do every check a machine can do. One named human signs off. Articles get a DOI. AI help is welcome and disclosed; a human owns the conclusions. Machine generated, punk rock.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Submit</b> an issue: your repo, the exact commit, a <code>still-runs.yml</code>. <span class="who">you</span></li>
+    <li><b>Triage</b>: form, manifest, licence, every DOI. <span class="who">bot, seconds</span></li>
+    <li><b>Gate</b>: reads your own CI run for that commit. We never run your code. <span class="who">bot, seconds</span></li>
+    <li><b>AI review</b>: claims vs outputs vs the original. Public prompt, public model. <span class="who">bot, minutes</span></li>
+    <li><b>Sign-off</b>: is it fair, is it worth it, is anything hidden? Never an author. <span class="who">one human</span></li>
+    <li><b>Publish</b>: Zenodo DOI. <span class="who">bot</span></li>
+  </ol>
+
+  <pre>$ still-runs gate martykube/tisean-archive@49737b8faedd
+<span class="ok">✓</span> pinned images   nothing unpinned pulled
+<span class="ok">✓</span> Dockerfiles     6, base images pinned
+<span class="ok">✓</span> run             job "paper" passed at this commit
+<span class="ok">✓</span> artifacts       1 uploaded
+<span class="ok">✓</span> expected        62 expected-result lines
+<span class="ok">→</span> on to the AI review   <span class="who">(demo: TISEAN, 1999 code, still runs)</span></pre>
+
+  <h2>Two lanes, no money to us</h2>
+  <p><b>Free queue:</b> reviewed on the journal's capped budget, in order. <b>Own key:</b> run the same pinned review in your repo with your own API key, now. Paying buys speed, never acceptance.</p>
+
+  <h2>Published</h2>
+  <ul class="articles">
+{{ARTICLES}}
+  </ul>
+
+  <h2>Join in</h2>
+  <p><a href="https://github.com/still-runs/still-runs/blob/main/RULES.md">Rules</a> ·
+     <a href="https://github.com/still-runs/still-runs/blob/main/REVIEWERS.md">Review for us</a> ·
+     <a href="https://github.com/still-runs/still-runs">Source</a> ·
+     <a href="https://github.com/still-runs/still-runs/blob/main/RUNBOOK.md">Carry it on if we stop</a></p>
+
+  <footer>still-runs, rules {{VERSION}}. Code MIT, articles CC-BY 4.0. Independent; not affiliated with ReScience C, whose article template we use and whose work inspired this.</footer>
+</main>
+</body>
+</html>

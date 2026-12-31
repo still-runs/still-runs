@@ -1,0 +1,36 @@
+# Triage + gate for submission issues. Reads only; never runs submitted code.
+# JOURNAL_MODE (repo variable): dev (default) = only issues labeled "demo";
+# pilot = "demo" or "invited" (labels only maintainers can add); live = all.
+name: checks
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue: {description: "Issue number", required: true}
+      dry_run: {description: "Print only", type: boolean, default: true}
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: checks-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.issue.labels.*.name, 'submission') &&
+       (vars.JOURNAL_MODE == 'live' ||
+        contains(github.event.issue.labels.*.name, 'demo') ||
+        (vars.JOURNAL_MODE == 'pilot' && contains(github.event.issue.labels.*.name, 'invited'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - name: Triage and gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: python3 tools/checks.py --repo "$GITHUB_REPOSITORY" --issue "$ISSUE" $DRY

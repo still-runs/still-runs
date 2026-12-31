@@ -1,0 +1,32 @@
+# The public site is the latest RELEASE, never main: it deploys when a release
+# is published (or by hand, to preview). Serves at still-runs.github.io/still-runs/;
+# the still-runs.github.io repo redirects the root there.
+name: site
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - name: Build
+        env:
+          VERSION: ${{ github.event.release.tag_name || format('preview-{0}', github.sha) }}
+        run: python3 tools/build_site.py --version "$VERSION" --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _site}
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

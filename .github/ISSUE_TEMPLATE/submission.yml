@@ -1,19 +1,31 @@
 name: Reproduction submission
-description: Submit a reproduction for the machine gate and one human review.
+description: Submit a reproduction of scientific code. Machines check it first; one named human signs off.
 title: "[Rp] <original paper title>"
-labels: ["submission", "gate: pending"]
+labels: ["submission", "triage"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **still-runs is in development and not open for submissions yet.** Issues from the form are ignored until the pilot (invited authors) or launch.
+        Read [RULES.md](../blob/main/RULES.md) and add a [still-runs.yml manifest](../blob/main/docs/manifest.md) to your repository first.
   - type: input
     id: repo
-    attributes: {label: Repository URL, placeholder: "https://github.com/owner/repo"}
+    attributes: {label: Repository URL, placeholder: "https://github.com/owner/repo", description: A public GitHub repository.}
     validations: {required: true}
   - type: input
-    id: commit
-    attributes: {label: Commit SHA (full), description: The exact commit to review.}
+    id: sha
+    attributes: {label: Commit SHA, description: The full 40-character SHA of the exact commit to review.}
     validations: {required: true}
   - type: input
+    id: manifest
+    attributes: {label: Manifest path, description: "Leave empty for still-runs.yml at the repository root."}
+  - type: textarea
     id: original
-    attributes: {label: Original paper DOI}
+    attributes: {label: Original paper, description: "Full citation and DOI (or a link if it has no DOI)."}
+    validations: {required: true}
+  - type: input
+    id: authors
+    attributes: {label: Authors (GitHub logins), description: "Everyone who wrote the reproduction, comma-separated. None of them can sign off on it."}
     validations: {required: true}
   - type: dropdown
     id: ai
@@ -23,13 +35,20 @@ body:
     validations: {required: true}
   - type: textarea
     id: disclosure
-    attributes: {label: How AI was used, description: A few sentences. A human author owns the conclusions.}
+    attributes: {label: How AI was used, description: "A few sentences. Required unless None. A human author owns the conclusions."}
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Review lane
+      description: "Free queue: reviewed on the journal's capped budget, in order. Own key: you run the pinned review workflow in your repository with your own API key, now. Paying buys speed, never acceptance."
+      options: ["Free queue", "Own key"]
+    validations: {required: true}
   - type: checkboxes
     id: terms
     attributes:
       label: Terms
       options:
-        - label: The repository meets docs/submission-contract.md at this commit.
+        - label: The repository meets RULES.md at this commit, and its own CI reruns the reproduction.
           required: true
-        - label: I will review one other submission.
+        - label: I will review one other submission when asked.
           required: true

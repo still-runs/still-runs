@@ -1,0 +1,10 @@
+name: tests
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - run: python3 -m unittest discover -s tests -v

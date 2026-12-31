@@ -1,0 +1,7 @@
+# Deliberately broken demo for the pre-checks. Not a real submission.
+title: "[Re] A deliberately broken demo submission"
+authors:
+  - name: Demo Author
+# The unquoted colon below is the most common real-world mistake:
+replication:
+  cite: Nobody, N. (2020). A paper: that does not exist. Journal of Nothing 1, 1.

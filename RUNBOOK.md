@@ -1,0 +1,46 @@
+# Runbook: how to run still-runs, or carry it on
+
+If the maintainers disappear, fork this repository and continue. Nothing here
+depends on one person.
+
+## What the journal is made of
+
+- **This repository**: the rules, the bots (`tools/`, `.github/workflows/`),
+  the submission issues, the list of published articles (`published/`), and the
+  site (`site/`).
+- **A Zenodo community**: holds every article's PDF and DOI. Articles outlive
+  this repository.
+- **GitHub Pages**: the site, rebuilt from each release.
+- **Secrets**: a Zenodo token (repository secret `ZENODO_TOKEN`). The AI review
+  in the free queue uses GitHub Models through the built-in `GITHUB_TOKEN`; no
+  key is needed. Whoever runs a fork brings their own Zenodo token.
+
+## Start (or restart) a journal
+
+1. Fork or copy this repository into an organization (at least two owners).
+2. Settings → Variables: `JOURNAL_MODE` = `dev`.
+3. Create the labels: `submission`, `demo`, `invited`, `triage`, `needs-fix`,
+   `attention`, `gate`, `ai-review`, `human-review`, `accepted`, `published`.
+4. Settings → Pages: source "GitHub Actions". Publish a release to deploy.
+5. Zenodo: create a community, a token with deposit rights, and add it as the
+   `ZENODO_TOKEN` secret. Test against sandbox.zenodo.org first.
+6. Put the editors' GitHub logins in `EDITORS`.
+7. Open an issue with the submission form, label it `demo`, and check that the
+   bots answer.
+8. Ready: tag a release and set `JOURNAL_MODE` to `pilot` (only issues an editor
+   labels `invited`) or `live`.
+
+## Modes
+
+| `JOURNAL_MODE` | Bots act on |
+|---|---|
+| `dev` (default) | issues labeled `demo` |
+| `pilot` | `demo` and `invited` |
+| `live` | every `submission` issue |
+
+## When the review budget runs out
+
+The free queue pauses (label `queued: review budget`) and resumes when the
+limit resets. If the queue grows past what the editors can sign off, close
+submissions with a pinned issue and a `pilot` mode switch, and say so on the
+site.

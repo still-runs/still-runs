@@ -1,48 +1,65 @@
-# rerun-journal (strawman)
+# still-runs
 
-**Status: a strawman for discussion, not a journal yet.** This is an independent
-proposal by Marty Kube. It is not affiliated with or endorsed by ReScience C.
-The name is a placeholder.
+> **DEV: not open for submissions.** This journal is being built in the open.
+> Pilot (invited authors) from February 2027. Watch the repo or open a
+> discussion if you'd like to take part.
 
-## The idea
+**still-runs is a journal for reproductions of scientific code. It asks one
+question: does the old code still run?**
 
-Reproduction journals like [ReScience C](https://rescience.github.io/) are
-swamped. AI tools make reproductions much cheaper to produce, but each one still
-needs a volunteer to read it. The cheap step got cheaper and the expensive step
-didn't change.
+You take a published paper and its code, rerun it today, and write up what came
+out the same and what didn't. The machines do every check a machine can do. One
+named human signs off on each paper. Articles get a DOI on Zenodo.
 
-A reproduction, though, is the one kind of paper a machine can check: you can
-**just run it**. This lane moves the machine checks first, so humans only spend
-time on what needs a human:
+Machine generated, punk rock: AI help is welcome and must be disclosed. A human
+author owns the conclusions.
 
-1. **Machine gate (minutes, no human).** The submission's own CI reruns every
-   figure and table in a pinned container and compares the output to the numbers
-   the article reports. If anything fails, the submission isn't ready yet.
-2. **Machine pre-review (an hour, disclosed AI).** A bot reads the article
-   against the outputs and posts a short report: which claims each output
-   backs, which claims nothing backs, and how the article compares with the
-   original paper. Editors see this report. It isn't a verdict.
-3. **One human review (an afternoon).** A reviewer judges what a machine can't:
-   is the question worth asking, are the claims fair, is anything hidden?
-4. **Publish.** Article PDF, Zenodo DOI, done.
+## How it works
 
-AI help is allowed and must be disclosed. A human author signs the article and
-owns its conclusions.
+| Step | Who | What |
+|---|---|---|
+| 1. Submit | you | An issue with your repo, the exact commit, and a [`still-runs.yml`](docs/manifest.md) manifest. |
+| 2. Triage | bot, seconds | Form, manifest, licence, the original paper's DOI, every bibliography DOI. You get a numbered fix list. |
+| 3. Gate | bot, seconds | Reads **your own CI run** for that commit: did the reproduction pass, are the images pinned, are the outputs kept. The journal never runs your code. |
+| 4. AI review | bot, minutes | Claims vs outputs vs the original paper. Public, with its model and prompt disclosed. *(Phase 2.)* |
+| 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
+| 6. Publish | bot | Zenodo DOI, listed on the site. |
 
-## Contents
+Two review lanes: the **free queue** runs on the journal's capped budget, in
+order. With **own key**, you run the same pinned review workflow in your
+repository with your own API key and skip the queue. Paying buys speed, never
+acceptance, and no money ever reaches the journal.
 
-- [PLAN.md](PLAN.md): the problem, the design, phases, and open questions.
-- [docs/submission-contract.md](docs/submission-contract.md): what a
-  submission repository has to provide so the machine gate can run.
-- [examples/tisean-archive.md](examples/tisean-archive.md): a worked example,
-  the TISEAN reproduction, which already meets the contract.
-- `.github/ISSUE_TEMPLATE/submission.yml`: the submission form (an issue).
-- `.github/workflows/gate.yml`: the gate (a strawman sketch, not yet tested).
-- `template/`: the ReScience C article template (GPL-3.0), brought over with its
-  full git history so that credit and licence come along with it.
+## The rules
 
-## Licence
+[RULES.md](RULES.md) is the contract. The worked example is the TISEAN
+reproduction ([examples/tisean-archive](examples/tisean-archive)); it passes
+triage and the gate. [examples/broken](examples/broken) is a deliberately bad
+one.
 
-The `template/` directory keeps its GPL-3.0 licence (`template/COPYING`).
-Everything else here is offered for discussion; a licence comes before any
-real use.
+## Try the checks
+
+```sh
+pip install pyyaml
+cd tools
+python3 triage.py --issue-file ../tests/fixtures/good-issue.md --manifest-file ../examples/tisean-archive/still-runs.yml
+python3 gate.py --repo martykube/tisean-archive --sha 49737b8faedd7875a9b3d46ff9d421dba173a724 --manifest-file ../examples/tisean-archive/still-runs.yml
+python3 -m unittest discover -s ../tests
+```
+
+## Volunteer
+
+Reviewers wanted: see [REVIEWERS.md](REVIEWERS.md).
+
+## If we stop
+
+Anyone can carry this on: [RUNBOOK.md](RUNBOOK.md). The code is MIT, articles
+are CC-BY 4.0, DOIs live on Zenodo, and there are no secrets that only one
+person holds.
+
+## Licence and credit
+
+Code: MIT ([LICENSE](LICENSE)). Articles: CC-BY 4.0. The article template in
+[`template/`](template) is the ReScience C template (GPL-3.0, history kept).
+still-runs is independent and not affiliated with ReScience C, whose work on
+reproducible science inspired it.

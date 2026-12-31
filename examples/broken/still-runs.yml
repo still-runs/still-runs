@@ -1,0 +1,13 @@
+# DEMO ONLY: a deliberately broken manifest. Not a real submission.
+still-runs: 1
+original:
+  doi: 10.9999/does-not-exist.2020
+reproduce:
+  run: repro/run_all.sh            # does not exist
+  expected: repro/expected.txt     # does not exist
+  check: repro/check_expected.sh   # does not exist
+  workflow: .github/workflows/reproduce.yml
+article:
+  source: triage/examples/broken
+ai:
+  use: code+prose                  # ...but no statement
