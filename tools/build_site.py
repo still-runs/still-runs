@@ -33,6 +33,8 @@ def main():
     a = ap.parse_args()
     shutil.rmtree(a.out, ignore_errors=True)
     shutil.copytree(os.path.join(ROOT, "site"), a.out)
+    if a.version.startswith("preview-"):  # preview-<sha>: keep it short
+        a.version = a.version[:len("preview-") + 7]
     arts = articles()
     lst = "\n".join(li(x) for x in arts) if arts else '<li class="meta">Nothing published yet.</li>'
     p = os.path.join(a.out, "index.html")
