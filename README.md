@@ -7,6 +7,10 @@
 **still-runs is a journal for reproductions of scientific code. It asks one
 question: does the old code still run?**
 
+**Reproducible science, in public, at scale.** The whole journal is open: the
+code that runs it, every submission, check, review, answer and decision.
+Daylight improves the quality.
+
 You take a published paper and its code, rerun it today, and write up what came
 out the same and what didn't. The machines do every check a machine can do. One
 named human signs off on each paper. Articles get a DOI on Zenodo.
