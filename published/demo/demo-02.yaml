@@ -1,0 +1,7 @@
+# DEMO ONLY: a test publication for developing the site. Not a real paper; no DOI.
+demo: true
+title: "[Rp] The largest Lyapunov exponent of the Lorenz system"
+authors: [demo-author]
+date: 2026-12-30
+rules: v0.1.0-dev
+url: https://github.com/still-runs/still-runs/issues/3

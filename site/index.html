@@ -32,6 +32,7 @@
   pre { background: var(--ink); color: var(--paper); padding: 1rem; overflow-x: auto; font-size: .85rem; line-height: 1.45; }
   pre .ok { color: #7fd67f; } pre .fix { color: var(--accent); }
   ul.articles { list-style: none; padding: 0; } ul.articles li { margin: 0 0 1rem; }
+  .demo { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; border: 1px solid var(--accent); color: var(--accent); padding: 0 .35rem; margin-right: .4rem; vertical-align: .1em; }
   .meta { color: var(--muted); font-size: .85rem; }
   a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .2em; }
   a:hover { color: var(--accent); }
@@ -47,6 +48,11 @@
 
   <p>A journal for reproductions of scientific code. Take a published paper and its code, rerun it today, and write up what came out the same and what didn't.</p>
   <p>Machines do every check a machine can do. One named human signs off. Articles get a DOI. AI help is welcome and disclosed; a human owns the conclusions.</p>
+
+  <h2>Published</h2>
+  <ul class="articles">
+{{ARTICLES}}
+  </ul>
 
   <h2>How it works</h2>
   <table class="steps">
@@ -69,11 +75,6 @@
 <span class="ok">✓</span> expected        62 expected-result lines
 <span class="ok">→</span> on to the AI review   <span class="who">(demo: TISEAN, 1999 code, still runs)</span></pre>
   <p><a href="https://github.com/still-runs/still-runs/issues/1">See it run →</a> <span class="who">the TISEAN demo submission, with the bots' live checklist</span></p>
-
-  <h2>Published</h2>
-  <ul class="articles">
-{{ARTICLES}}
-  </ul>
 
   <h2>Join in</h2>
   <p><a href="https://github.com/still-runs/still-runs/blob/main/RULES.md">Rules</a> ·
