@@ -25,11 +25,6 @@ author owns the conclusions.
 | 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
 | 6. Publish | bot | Zenodo DOI, listed on the site. |
 
-Two review lanes: the **free queue** runs on the journal's capped budget, in
-order. With **own key**, you run the same pinned review workflow in your
-repository with your own API key and skip the queue. Paying buys speed, never
-acceptance, and no money ever reaches the journal.
-
 ## The rules
 
 [RULES.md](RULES.md) is the contract. The worked example is the TISEAN
