@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · still-runs</title>
+<meta name="description" content="{{ABSTRACT_SHORT}}">
+<meta name="claude:search" content="A still-runs article page: the title, the paper it reproduces, an abstract, links to read it, and a Check it table that drills down to the code at the exact commit, the CI run that reran it, the submission issue and the DOI.">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../">← still-runs</a></p>
+  {{DEMO_BANNER}}
+  <h1 class="article-title">{{TITLE}}</h1>
+  <p class="meta">{{AUTHORS}} · published {{DATE}} · reviewed under rules {{RULES}}</p>
+
+  <h2>Reproduces</h2>
+  <p>{{ORIGINAL}}</p>
+
+  <h2>Abstract</h2>
+  <p>{{ABSTRACT}}</p>
+
+  <h2>Read it</h2>
+  <p>{{READ_LINKS}}</p>
+
+  <h2>Check it</h2>
+  <p class="meta">Everything behind this article, down to the commit that was rerun.</p>
+  <table class="evidence">
+    <tbody>
+{{EVIDENCE}}
+    </tbody>
+  </table>
+
+  <footer>still-runs, rules {{VERSION}}. Articles CC-BY 4.0.</footer>
+</main>
+</body>
+</html>

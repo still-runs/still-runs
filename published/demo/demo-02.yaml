@@ -1,7 +1,21 @@
 # DEMO ONLY: a test publication for developing the site. Not a real paper; no DOI.
+id: demo-02-lorenz
 demo: true
 title: "[Rp] The largest Lyapunov exponent of the Lorenz system"
 authors: [demo-author]
 date: 2026-12-30
 rules: v0.1.0-dev
-url: https://github.com/still-runs/still-runs/issues/3
+original:
+  citation: "A. Wolf, J. B. Swift, H. L. Swinney and J. A. Vastano, Determining Lyapunov exponents from a time series, Physica D 16, 285-317 (1985)."
+  doi: 10.1016/0167-2789(85)90011-9
+abstract: >
+  The largest Lyapunov exponent of the Lorenz system (sigma = 10, r = 28,
+  b = 8/3), recomputed with two nearby trajectories renormalised every step.
+  The rerun gives 0.9 to the one decimal reported; the third decimal depends
+  on the platform's floating point, and the expected-results file marks it
+  as platform-sensitive.
+article_url: https://github.com/still-runs/demo-papers/blob/7d1b2bd5ef8f41b65d3019626d209f7a6605edb9/demo-02-lorenz/article/article.md
+repo: still-runs/demo-papers
+sha: 7d1b2bd5ef8f41b65d3019626d209f7a6605edb9
+run_url: https://github.com/still-runs/demo-papers/actions/runs/52893581746
+issue_url: https://github.com/still-runs/still-runs/issues/3

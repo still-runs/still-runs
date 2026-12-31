@@ -1,7 +1,20 @@
 # DEMO ONLY: a test publication for developing the site. Not a real paper; no DOI.
+id: demo-01-feigenbaum
 demo: true
 title: "[Rp] Feigenbaum's constant from the logistic map"
 authors: [demo-author]
 date: 2026-12-30
 rules: v0.1.0-dev
-url: https://github.com/still-runs/still-runs/issues/2
+original:
+  citation: "M. J. Feigenbaum, Quantitative universality for a class of nonlinear transformations, J. Stat. Phys. 19, 25-52 (1978)."
+  doi: 10.1007/BF01020332
+abstract: >
+  Feigenbaum's constant delta, the ratio of successive period-doubling
+  intervals, recomputed from the superstable parameters of the map
+  x -> a - x^2 by Newton's method. The rerun gives delta = 4.6692 and
+  a_inf = 1.4012, matching the published values to the digits reported.
+article_url: https://github.com/still-runs/demo-papers/blob/7d1b2bd5ef8f41b65d3019626d209f7a6605edb9/demo-01-feigenbaum/article/article.md
+repo: still-runs/demo-papers
+sha: 7d1b2bd5ef8f41b65d3019626d209f7a6605edb9
+run_url: https://github.com/still-runs/demo-papers/actions/runs/52893581704
+issue_url: https://github.com/still-runs/still-runs/issues/2
