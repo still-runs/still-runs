@@ -1,4 +1,6 @@
-# Triage + gate for submission issues. Reads only; never runs submitted code.
+# Triage + gate, then the AI review, for submission issues. Reads only; never
+# runs submitted code. The review needs the ANTHROPIC_API_KEY secret (a key on a
+# workspace with a monthly spend limit); without it, reviews queue.
 # JOURNAL_MODE (repo variable): dev (default) = only issues labeled "demo";
 # pilot = "demo" or "invited" (labels only maintainers can add); live = all.
 name: checks
@@ -25,12 +27,48 @@ jobs:
         (vars.JOURNAL_MODE == 'pilot' && contains(github.event.issue.labels.*.name, 'invited'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      stage: ${{ steps.checks.outputs.stage }}
+      repo: ${{ steps.checks.outputs.repo }}
+      sha: ${{ steps.checks.outputs.sha }}
+      manifest: ${{ steps.checks.outputs.manifest }}
+      original: ${{ steps.checks.outputs.original }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet pyyaml
       - name: Triage and gate
+        id: checks
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number || inputs.issue }}
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
         run: python3 tools/checks.py --repo "$GITHUB_REPOSITORY" --issue "$ISSUE" $DRY
+
+  review:
+    needs: checks
+    if: needs.checks.outputs.stage == 'ai-review' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml anthropic
+      - name: AI review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          REPO: ${{ needs.checks.outputs.repo }}
+          SHA: ${{ needs.checks.outputs.sha }}
+          MANIFEST: ${{ needs.checks.outputs.manifest }}
+          ORIGINAL: ${{ needs.checks.outputs.original }}
+        run: |
+          set +e
+          python3 tools/review.py --repo "$REPO" --sha "$SHA" --manifest "$MANIFEST" \
+            --original "$ORIGINAL" --post-issue "$ISSUE" --json review.json > review.md
+          code=$?
+          cat review.md >> "$GITHUB_STEP_SUMMARY"
+          # 3 = no budget (queued, not a failure); anything else nonzero fails the job
+          [ $code -eq 0 ] || [ $code -eq 3 ] || exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: ai-review, path: "review.*", if-no-files-found: ignore}

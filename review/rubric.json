@@ -1,0 +1,40 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {"type": "string", "description": "Two or three sentences: what was reproduced and how it came out."},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": {"type": "string"},
+          "backed_by": {"type": "string", "description": "The expected line quoted, a figure, the original paper, or 'nothing'."},
+          "status": {"type": "string", "enum": ["supported", "unsupported", "contradicted", "unclear"]},
+          "note": {"type": "string"}
+        },
+        "required": ["claim", "backed_by", "status", "note"],
+        "additionalProperties": false
+      }
+    },
+    "original_comparison": {"type": "string"},
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {"type": "string", "enum": ["major", "minor"]},
+          "issue": {"type": "string"}
+        },
+        "required": ["severity", "issue"],
+        "additionalProperties": false
+      }
+    },
+    "questions_for_authors": {"type": "array", "items": {"type": "string"}},
+    "ai_statement": {"type": "string", "enum": ["present and plausible", "present but vague", "missing"]},
+    "recommendation": {"type": "string", "enum": ["ready for human review", "revise first"]},
+    "recommendation_reason": {"type": "string"}
+  },
+  "required": ["summary", "claims", "original_comparison", "concerns", "questions_for_authors",
+               "ai_statement", "recommendation", "recommendation_reason"],
+  "additionalProperties": false
+}

@@ -21,7 +21,7 @@ author owns the conclusions.
 | 1. Submit | you | An issue with your repo, the exact commit, and a [`still-runs.yml`](docs/manifest.md) manifest. |
 | 2. Triage | bot, seconds | Form, manifest, licence, the original paper's DOI, every bibliography DOI. You get a numbered fix list. |
 | 3. Gate | bot, seconds | Reads **your own CI run** for that commit: did the reproduction pass, are the images pinned, are the outputs kept. The journal never runs your code. |
-| 4. AI review | bot, minutes | Claims vs outputs vs the original paper. Public, with its model and prompt disclosed. *(Phase 2.)* |
+| 4. AI review | bot, minutes | Claims vs outputs vs the original paper. Public, with its model and [prompt](review/prompt.md) disclosed. |
 | 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
 | 6. Publish | bot | Zenodo DOI, listed on the site. |
 

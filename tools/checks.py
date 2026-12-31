@@ -39,6 +39,10 @@ def run(repo, number):
         g = gatemod.gate(rp, sha, yaml.safe_load(b))
         parts.append(gatemod.markdown(g))
         stage = {"pass": "ai-review", "fix": "needs-fix", "pending": "gate"}[g["result"]]
+    info = {"stage": stage, "repo": "", "sha": "", "manifest": "", "original": ""}
+    if t["lane"] == "ready":
+        info.update(repo=rp, sha=sha, manifest=f["manifest"].strip() or "still-runs.yml", original=f["original"])
+    run.info = info
     return issue, stage, MARK + "\n" + "\n---\n\n".join(parts)
 
 
@@ -67,6 +71,10 @@ def main():
             f.write(body + "\n\n**Stage:** `%s`\n" % stage)
     if not a.dry_run:
         post(a.repo, issue, stage, body)
+    if os.environ.get("GITHUB_OUTPUT"):  # hand the submission to the review job
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            for k, v in run.info.items():
+                f.write("%s<<EOF_SR\n%s\nEOF_SR\n" % (k, v))
 
 
 if __name__ == "__main__":
