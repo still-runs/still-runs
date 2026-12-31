@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>still-runs: does the old code still run?</title>
-<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace, black-and-white page with an orange accent, explaining the submit, triage, gate, AI review, sign-off and publish steps, with a what/who/how table of the steps and a terminal-style demo of the gate.">
+<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace, black-and-white page with an orange accent, explaining the submit, triage, gate, AI review, sign-off and publish steps, with the published articles, a live list of submissions in progress, a what/who/how table of the steps and a terminal-style demo of the gate.">
 <meta name="description" content="A machine-first journal for reproductions of scientific code. Machines check; one named human signs off; DOIs on Zenodo.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -17,11 +17,16 @@
 
   <p>A journal for reproductions of scientific code. Take a published paper and its code, rerun it today, and write up what came out the same and what didn't.</p>
   <p>Machines do every check a machine can do. One named human signs off. Articles get a DOI. AI help is welcome and disclosed; a human owns the conclusions.</p>
+  <p class="nav"><a class="read" href="https://github.com/still-runs/still-runs/issues?q=is%3Aissue+label%3Asubmission">Submissions &amp; work in progress →</a> <a class="read" href="https://github.com/still-runs/still-runs#this-repo-is-the-journals-back-end">How to submit</a></p>
 
   <h2>Published</h2>
   <ul class="articles">
 {{ARTICLES}}
   </ul>
+
+  <h2>In progress</h2>
+  <p class="meta">Open submissions in the journal's back end, live from GitHub. Every check and review is public.</p>
+  <ul class="articles" id="wip"><li class="meta">Loading… or <a href="https://github.com/still-runs/still-runs/issues?q=is%3Aissue+label%3Asubmission">see them on GitHub</a>.</li></ul>
 
   <h2>How it works</h2>
   <table class="steps">
@@ -48,10 +53,37 @@
   <h2>Join in</h2>
   <p><a href="https://github.com/still-runs/still-runs/blob/main/RULES.md">Rules</a> ·
      <a href="https://github.com/still-runs/still-runs/blob/main/REVIEWERS.md">Review for us</a> ·
+     <a href="https://github.com/still-runs/still-runs/issues?q=is%3Aissue+label%3Asubmission">Submissions (back end)</a> ·
      <a href="https://github.com/still-runs/still-runs">Source</a> ·
-     <a href="https://github.com/still-runs/still-runs/blob/main/RUNBOOK.md">Carry it on if we stop</a></p>
+     <a href="https://github.com/still-runs/still-runs/blob/main/RUNBOOK.md">Run your own journal</a></p>
 
   <footer>still-runs, rules {{VERSION}}. Code MIT, articles CC-BY 4.0. Independent; not affiliated with ReScience C, whose article template we use and whose work inspired this.</footer>
 </main>
+<script>
+{
+  // Live list of open submissions (public GitHub API, no key). Titles and labels are text, never markup.
+  const stage = {"triage": "triage", "needs-fix": "needs author fixes", "attention": "editor attention",
+    "gate": "gate", "ai-review": "AI review", "human-review": "waiting for sign-off",
+    "queued: review budget": "queued for AI review", "accepted": "accepted"};
+  const ul = document.getElementById("wip");
+  fetch("https://api.github.com/repos/still-runs/still-runs/issues?labels=submission&state=open&per_page=30")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(items => {
+      if (!items.length) { ul.innerHTML = '<li class="meta">Nothing in progress.</li>'; return; }
+      ul.textContent = "";
+      for (const it of items) {
+        const names = it.labels.map(l => l.name);
+        const li = document.createElement("li");
+        if (names.includes("demo")) { const t = document.createElement("span"); t.className = "demo"; t.textContent = "DEMO"; li.append(t); }
+        const a = document.createElement("a"); a.href = it.html_url; a.textContent = it.title.replace(/\s*\(DEMO\)\s*$/, "");
+        const m = document.createElement("span"); m.className = "meta";
+        const st = names.map(n => stage[n]).filter(Boolean);
+        m.textContent = "#" + it.number + " · " + (st.length ? st[st.length - 1] : "submitted") + " · opened " + it.created_at.slice(0, 10);
+        li.append(a, document.createElement("br"), m); ul.append(li);
+      }
+    })
+    .catch(() => {});  // keep the fallback link
+}
+</script>
 </body>
 </html>

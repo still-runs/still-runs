@@ -37,3 +37,4 @@ table.evidence td { border-bottom: 1px solid var(--rule); padding: .5rem .6rem .
 table.evidence td:first-child { font-weight: 700; white-space: nowrap; width: 11rem; }
 @media (max-width: 560px) { table.evidence td:first-child { white-space: normal; width: auto; } }
 h1.article-title { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.01em; }
+.nav { margin-top: 1.5rem; }

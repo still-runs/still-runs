@@ -14,6 +14,28 @@ named human signs off on each paper. Articles get a DOI on Zenodo.
 AI help is welcome and must be disclosed. A human
 author owns the conclusions.
 
+**Reading the journal?** It's at https://still-runs.github.io/still-runs/.
+
+## This repo is the journal's back end
+
+Everything that isn't a published article happens here, in public:
+
+- **Submissions are screened here.** Each submission is an issue. Bots check the
+  form, the manifest, the licence and every DOI, read your own CI run at the
+  exact commit, and post an AI review. One human editor signs off.
+- **Work in progress:** [open submissions](https://github.com/still-runs/still-runs/issues?q=is%3Aissue+label%3Asubmission), each with its bot checklist,
+  its AI review and its stage label (`triage`, `needs-fix`, `ai-review`,
+  `human-review`, ...). Issues labeled `demo` are fake papers for development.
+- **How to submit** (once open; pilot authors by invitation
+  from February 2027):
+  1. Put your reproduction in a public GitHub repo, with a CI workflow that
+     reruns it and a [`still-runs.yml`](docs/manifest.md) manifest.
+  2. Open an issue with the [submission form](../../issues/new/choose): repo,
+     exact commit, original paper, authors, AI statement.
+  3. Fix what the bots ask for; push a new commit and update the issue.
+- **The rules:** [RULES.md](RULES.md). The AI reviewer's prompt and rubric:
+  [review/](review/).
+
 ## How it works
 
 | Step | Who | What |
@@ -46,9 +68,9 @@ python3 -m unittest discover -s ../tests
 
 Reviewers wanted: see [REVIEWERS.md](REVIEWERS.md).
 
-## If we stop
+## Run your own journal
 
-Anyone can carry this on: [RUNBOOK.md](RUNBOOK.md). The code is MIT, articles
+Fork it, or carry this one on if we stop: [RUNBOOK.md](RUNBOOK.md). The code is MIT, articles
 are CC-BY 4.0, DOIs live on Zenodo, and there are no secrets that only one
 person holds.
 
