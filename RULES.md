@@ -35,18 +35,18 @@ GPUs, or more than about 6 hours of CI time.
 
 1. Open a submission issue. The bots triage it, then read your CI run for the
    exact commit (the gate). Fix what they list and edit the issue; they re-run.
-2. AI review: public, with its model and prompt disclosed. You can answer it.
+2. AI review, with its model and prompt disclosed. You can answer it.
 3. One editor signs off (`/accept`), or asks for changes. An editor never signs
    off on a paper they wrote.
 4. The bot deposits the article on Zenodo and lists it on the site.
 
 ## Review is open
 
-Everything happens in public, on the submission issue: the bot checks, the AI
-review, your answers, other reviewers' comments and the editor's decision,
-including "not accepted". Nothing is reviewed behind closed doors, and the
-record stays up whatever the outcome. Submitting means you agree to this:
-submit a paper, then defend it. Keep it about the work, not the people.
+The bot checks, the AI review, your answers, other reviewers' comments and the
+editor's decision, including "not accepted", are all posted on the submission
+issue and stay up whatever the outcome. Submitting means you agree to this:
+submit a paper, then defend it. Daylight improves the quality. Keep it about
+the work, not the people.
 
 ## Limits
 

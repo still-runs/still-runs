@@ -1,15 +1,13 @@
 # still-runs
 
-> **DEV: not open for submissions.** This journal is being built in the open.
+> **DEV: not open for submissions.** This journal is being built now.
 > Pilot (invited authors) from February 2027. Watch the repo or open a
 > discussion if you'd like to take part.
 
 **still-runs is a journal for reproductions of scientific code. It asks one
 question: does the old code still run?**
 
-**Reproducible science, in public, at scale.** The whole journal is open: the
-code that runs it, every submission, check, review, answer and decision.
-Daylight improves the quality.
+**Reproducible science, in public, at scale.**
 
 You take a published paper and its code, rerun it today, and write up what came
 out the same and what didn't. The machines do every check a machine can do. One
@@ -22,8 +20,8 @@ author owns the conclusions.
 
 ## This repo is the journal's back end
 
-Everything that isn't a published article happens here, in public. There are
-no closed-door reviews: submit a paper here, then defend it.
+Everything that isn't a published article happens here. Review is open: see
+[RULES.md](RULES.md#review-is-open).
 
 - **Submissions are screened here.** Each submission is an issue. Bots check the
   form, the manifest, the licence and every DOI, read your own CI run at the
@@ -48,7 +46,7 @@ no closed-door reviews: submit a paper here, then defend it.
 | 1. Submit | you | An issue with your repo, the exact commit, and a [`still-runs.yml`](docs/manifest.md) manifest. |
 | 2. Triage | bot, seconds | Form, manifest, licence, the original paper's DOI, every bibliography DOI. You get a numbered fix list. |
 | 3. Gate | bot, seconds | Reads **your own CI run** for that commit: did the reproduction pass, are the images pinned, are the outputs kept. The journal never runs your code. |
-| 4. AI review | bot, minutes | Claims vs outputs vs the original paper. Public, with its model and [prompt](review/prompt.md) disclosed. |
+| 4. AI review | bot, minutes | Claims vs outputs vs the original paper. With its model and [prompt](review/prompt.md) disclosed. |
 | 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
 | 6. Publish | bot | Zenodo DOI, listed on the site. |
 
