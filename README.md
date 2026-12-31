@@ -11,7 +11,7 @@ You take a published paper and its code, rerun it today, and write up what came
 out the same and what didn't. The machines do every check a machine can do. One
 named human signs off on each paper. Articles get a DOI on Zenodo.
 
-Machine generated, punk rock: AI help is welcome and must be disclosed. A human
+AI help is welcome and must be disclosed. A human
 author owns the conclusions.
 
 ## How it works
