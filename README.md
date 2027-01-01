@@ -47,12 +47,12 @@ Everything that isn't a published article happens here. Review is open: see
 
 | Step | Who | What |
 |---|---|---|
-| 1. Submit | you | An issue with your repo, the exact commit, and a [`still-runs.yml`](docs/manifest.md) manifest. |
-| 2. Triage | bot, seconds | Form, manifest, licence, the original paper's DOI, every bibliography DOI. You get a numbered fix list. |
-| 3. Gate | bot, seconds | Reads **your own CI run** for that commit: did the reproduction pass, are the images pinned, are the outputs kept. The journal never runs your code. |
+| 1. Submit | you | An issue with your repo, the exact commit, and a [`still-runs.yml`](docs/manifest.md) manifest. Type: reproduction, retro or then-and-now. |
+| 2. Triage | bot, seconds | Form, manifest, licence, the original paper's DOI, every bibliography DOI, the Software Heritage ID. You get a numbered fix list. |
+| 3. Gate | bot, seconds | Reads **your own CI run** for that commit: did the reproduction pass, are the images pinned, are the outputs kept, does it rerun on a schedule. The journal never runs your code. |
 | 4. AI review | bot, minutes | Claims vs outputs vs the original paper. With its model and [prompt](review/prompt.md) disclosed. |
 | 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
-| 6. Publish | bot | Zenodo DOI, listed on the site. |
+| 6. Publish | bot | Zenodo DOI, listed on the site, linked to the original paper and the archived code. |
 | 7. Keep checking | your CI, monthly | A scheduled rerun; the article shows "still runs as of <date>" or when it broke ([tools/status.py](tools/status.py)). |
 
 ## The rules

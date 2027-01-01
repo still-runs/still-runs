@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>still-runs: does the old code still run?</title>
-<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace page, light text on near-black, with an orange accent, opening with what authors get (a live "still runs" status, credit for existing work, discoverability from the original paper) and four audience cards (reproducers, modernisers, archivists, original authors), then the submit, triage, gate, AI review, sign-off, publish and keep-checking steps, with the published articles, a live list of submissions in progress, a what/who/how table of the steps and a terminal-style demo of the gate.">
+<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace page, light text on near-black, with an orange accent, opening with what authors get (a live "still runs" status, credit for existing work, discoverability from the original paper) and four audience cards (reproducers, modernisers, archivists, original authors), then the published articles, a live list of submissions in progress, a what/who/how table of the submit, triage, gate, AI review, sign-off, publish and keep-checking steps, and a terminal-style demo of the gate on a then-and-now demo.">
 <meta name="description" content="A journal for reproductions of scientific code that keep checking themselves: your CI reruns it monthly and the article says whether it still runs. One named human signs off; DOIs on Zenodo.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -48,24 +48,24 @@
   <table class="steps">
     <thead><tr><th>What</th><th>Who</th><th>How</th></tr></thead>
     <tbody>
-      <tr><td>Submit</td><td>you</td><td>An issue with your repo, the exact commit and a <code>still-runs.yml</code>.</td></tr>
-      <tr><td>Triage</td><td>bot, seconds</td><td>Checks the form, manifest, licence and every DOI.</td></tr>
-      <tr><td>Gate</td><td>bot, seconds</td><td>Reads your own CI run for that commit. We never run your code.</td></tr>
+      <tr><td>Submit</td><td>you</td><td>An issue with your repo, the exact commit and a <code>still-runs.yml</code>: a reproduction, a retro or a then and now.</td></tr>
+      <tr><td>Triage</td><td>bot, seconds</td><td>Checks the form, manifest, licence, every DOI, and that your code is in the Software Heritage archive.</td></tr>
+      <tr><td>Gate</td><td>bot, seconds</td><td>Reads your own CI run for that commit, and checks it reruns on a schedule. We never run your code.</td></tr>
       <tr><td>AI review</td><td>bot, minutes</td><td>Claims vs outputs vs the original paper. Prompt and model disclosed.</td></tr>
       <tr><td>Sign-off</td><td>one human</td><td>Is it fair, is it worth asking, is anything hidden? Never an author.</td></tr>
-      <tr><td>Publish</td><td>bot</td><td>Zenodo DOI, listed here.</td></tr>
+      <tr><td>Publish</td><td>bot</td><td>Zenodo DOI, listed here, linked to the original paper and to the archived code.</td></tr>
       <tr><td>Keep checking</td><td>your CI, monthly</td><td>A scheduled rerun. The article shows the latest result and when it last passed.</td></tr>
     </tbody>
   </table>
 
-  <pre>$ still-runs gate martykube/tisean-archive@934a2e3992a0
+  <pre>$ still-runs gate still-runs/demo-papers@de649f096ff0
 <span class="ok">✓</span> pinned images   nothing unpinned pulled
-<span class="ok">✓</span> Dockerfiles     6, base images pinned
-<span class="ok">✓</span> run             job "paper" passed at this commit
+<span class="ok">✓</span> living          reruns monthly (17 6 1 * *)
+<span class="ok">✓</span> run             job "reproduce" passed at this commit
 <span class="ok">✓</span> artifacts       1 uploaded
-<span class="ok">✓</span> expected        62 expected-result lines
-<span class="ok">→</span> on to the AI review   <span class="who">(demo: TISEAN, 1999 code, still runs)</span></pre>
-  <p><a href="https://github.com/still-runs/still-runs/issues/1">See it run →</a> <span class="who">the TISEAN demo submission, with the bots' live checklist</span></p>
+<span class="ok">✓</span> expected        7 expected-result lines
+<span class="ok">→</span> on to the AI review   <span class="who">(demo 6: Fortran 77 and its modern edition, identical output)</span></pre>
+  <p><a href="https://github.com/still-runs/demo-papers/tree/main/demo-06-newton-then-now">See demo 6 →</a> <span class="who">a then-and-now demo; the TISEAN demo is <a href="https://github.com/still-runs/still-runs/issues/1">issue #1</a></span></p>
 
   <h2>Join in</h2>
   <p><a href="https://github.com/still-runs/still-runs/blob/main/RULES.md">Rules</a> ·
