@@ -19,3 +19,4 @@ article_url: https://github.com/still-runs/demo-papers/blob/de649f096ff0b3cd62ec
 repo: still-runs/demo-papers
 sha: de649f096ff0b3cd62ec8200907f9ceb653a069d
 workflow: .github/workflows/demo-06.yml
+run_url: https://github.com/still-runs/demo-papers/actions/runs/53190431123
