@@ -6,6 +6,8 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+  schedule:
+    - cron: "41 9 2 * *"   # the 2nd of each month: refresh every article's "still runs?" line
 permissions:
   contents: read
   pages: write
@@ -16,11 +18,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Monthly rebuild serves the latest release, not main
+        if: github.event_name == 'schedule'
+        run: |
+          tag=$(git describe --tags --abbrev=0)
+          git checkout --quiet "$tag"
+          echo "VERSION=$tag" >> "$GITHUB_ENV"
       - run: pip install --quiet pyyaml
       - name: Build
         env:
-          VERSION: ${{ github.event.release.tag_name || format('preview-{0}', github.sha) }}
-        run: python3 tools/build_site.py --version "$VERSION" --out _site
+          VERSION: ${{ env.VERSION || github.event.release.tag_name || format('preview-{0}', github.sha) }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/build_site.py --version "$VERSION" --out _site --live-status
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
   deploy:

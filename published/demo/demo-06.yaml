@@ -1,0 +1,21 @@
+# DEMO ONLY: a test publication for developing the site. Not a real paper; no DOI.
+id: demo-06-newton-then-now
+demo: true
+type: then-and-now
+title: "[Rp] Newton's method on four Moré–Garbow–Hillstrom problems, then and now"
+authors: [demo-author]
+date: 2027-01-01
+rules: v0.4.0-dev
+original:
+  citation: "J. J. Moré, B. S. Garbow and K. E. Hillstrom, Testing unconstrained optimization software, ACM Trans. Math. Softw. 7, 17-41 (1981)."
+  doi: 10.1145/355934.355936
+abstract: >
+  A fixed-form Fortran 77 Newton solver in the style of 1982 and its modern
+  Fortran edition, built with today's gfortran and run on four
+  Moré–Garbow–Hillstrom problems. The two editions agree to every printed
+  digit. The old code still builds, with -std=legacy. The comparison reruns
+  every month.
+article_url: https://github.com/still-runs/demo-papers/blob/de649f096ff0b3cd62ec8200907f9ceb653a069d/demo-06-newton-then-now/article/article.md
+repo: still-runs/demo-papers
+sha: de649f096ff0b3cd62ec8200907f9ceb653a069d
+workflow: .github/workflows/demo-06.yml

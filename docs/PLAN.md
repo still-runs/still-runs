@@ -6,6 +6,20 @@ ReScience C showed that a journal can publish replications in the open, on GitHu
 
 Decided (2026-12-30): name `still-runs` (the GitHub org exists); one repo `still-runs/still-runs`; Marty signs off at launch and nobody signs their own paper; develop first, go live with a release; own DOIs on Zenodo; two review lanes (a free queue on a capped journal budget, or the submitter's own key, or a mix; paying buys speed, never acceptance); pilot on Feb 1, 2027.
 
+## What still-runs adds (2027-01-01)
+
+Other venues take a snapshot: a CODECHECK certificate (it ran once), a
+ReScience C article (it reproduced then), a Software Heritage archive (the
+source exists). still-runs adds three things:
+
+1. **Still runs, and it says so.** Scheduled reruns in the author's own CI; each article shows the latest result. Breaks are dated findings about software ageing.
+2. **Credit for work already done.** Retro articles for reproductions written up elsewhere; then-and-now articles for modernised classics. Cheap to submit from an existing repo.
+3. **Found where it matters.** Linked to the original paper's DOI, code cited by Software Heritage ID; later, results listed in open registries of post-publication checks (evidence.guide), after the first real paper.
+
+Target groups: past reproducers (Ten Years challenge authors), Fortran
+modernisers, the software-preservation crowd, original authors. Demos 6
+(then-and-now) and 7 (retro) in demo-papers show the first two.
+
 ## AI reviewer: flexible, with GitHub Models as the default
 
 - **Free queue = GitHub Models**, called from Actions with the built-in `GITHUB_TOKEN` (`permissions: models: read`). No API key, no bill, the least friction (the Copilot family). Rate limits are the budget cap: when they're hit, label the issue `queued: review budget` and retry the next day. *To verify in phase 2: the current catalog, the limits, and whether a Claude model is offered there.*

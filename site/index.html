@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>still-runs: does the old code still run?</title>
-<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace page, light text on near-black, with an orange accent, explaining the submit, triage, gate, AI review, sign-off and publish steps, with the published articles, a live list of submissions in progress, a what/who/how table of the steps and a terminal-style demo of the gate.">
-<meta name="description" content="A machine-first journal for reproductions of scientific code. Machines check; one named human signs off; DOIs on Zenodo.">
+<meta name="claude:search" content="Holding page for still-runs, a journal for reproductions of scientific code. A monospace page, light text on near-black, with an orange accent, opening with what authors get (a live "still runs" status, credit for existing work, discoverability from the original paper) and four audience cards (reproducers, modernisers, archivists, original authors), then the submit, triage, gate, AI review, sign-off, publish and keep-checking steps, with the published articles, a live list of submissions in progress, a what/who/how table of the steps and a terminal-style demo of the gate.">
+<meta name="description" content="A journal for reproductions of scientific code that keep checking themselves: your CI reruns it monthly and the article says whether it still runs. One named human signs off; DOIs on Zenodo.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,9 +15,24 @@
   <h1>still-runs<span class="cursor" aria-hidden="true">_</span></h1>
   <p class="tag">Does the old code still run?</p>
 
-  <p>A journal for reproductions of scientific code. Take a published paper and its code, rerun it today, and write up what came out the same and what didn't.</p>
-  <p><b>Reproducible science, in public, at scale.</b> Submissions, checks, reviews and decisions all happen in the open, on GitHub.</p>
-  <p>Machines do every check a machine can do. One named human signs off. Articles get a DOI. AI help is welcome and disclosed; a human owns the conclusions.</p>
+  <p>A journal for reproductions of scientific code that <b>keep checking themselves</b>. Take a published paper and its code, rerun it today, and write up what came out the same and what didn't. Then your CI reruns it every month, and the article says whether it still does.</p>
+
+  <h2>What you get</h2>
+  <ul class="points">
+    <li><b>Still runs, and it says so.</b> Each article shows <span class="st st-runs">still runs as of &lt;date&gt;</span>, or when it broke. A break isn't a retraction: it's a dated finding about how software ages.</li>
+    <li><b>Credit for work you've already done.</b> Bring the repo you have. Machines do every check a machine can do, one named human signs off, and the article gets a DOI.</li>
+    <li><b>Found where it matters.</b> Every article points to the original paper's DOI and cites its code by a Software Heritage ID, so anyone reading the original can find out whether it still holds.</li>
+  </ul>
+
+  <h2>Who it's for</h2>
+  <div class="who-grid">
+    <div><b>You reran an old paper</b>A README, a blog post, a 2020 Ten Years report? Bring it in as a <i>retro</i> article and let it keep checking.</div>
+    <div><b>You modernised a classic</b>MINPACK in modern Fortran, an F77 code in C? A <i>then and now</i> article shows it gives the same answers, digit by digit.</div>
+    <div><b>You archive code</b>Archived is not the same as runs. Every article carries a Software Heritage ID and a dated record of it running.</div>
+    <div><b>You wrote the original</b>Find out that your code still works, and which version to cite.</div>
+  </div>
+
+  <p><b>Reproducible science, in public, at scale.</b> Submissions, checks, reviews and decisions all happen in the open, on GitHub. AI help is welcome and disclosed; a human owns the conclusions.</p>
   <p class="nav"><a class="read" href="https://github.com/still-runs/still-runs/issues?q=is%3Aissue+label%3Asubmission">Submissions &amp; work in progress →</a> <a class="read" href="https://github.com/still-runs/still-runs#this-repo-is-the-journals-back-end">How to submit</a></p>
 
   <h2>Published</h2>
@@ -39,6 +54,7 @@
       <tr><td>AI review</td><td>bot, minutes</td><td>Claims vs outputs vs the original paper. Prompt and model disclosed.</td></tr>
       <tr><td>Sign-off</td><td>one human</td><td>Is it fair, is it worth asking, is anything hidden? Never an author.</td></tr>
       <tr><td>Publish</td><td>bot</td><td>Zenodo DOI, listed here.</td></tr>
+      <tr><td>Keep checking</td><td>your CI, monthly</td><td>A scheduled rerun. The article shows the latest result and when it last passed.</td></tr>
     </tbody>
   </table>
 

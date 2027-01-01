@@ -148,6 +148,12 @@ MANIFEST_REQUIRED = {
     "ai": ["use"],
 }
 AI_USES = {"none", "code", "prose", "code+prose"}
+# Article types. reproduction: rerun a paper's code today. retro: a reproduction
+# already done and written up elsewhere, brought in so it keeps checking itself.
+# then-and-now: an old code against its modern edition, digit by digit.
+TYPES = {"reproduction", "retro", "then-and-now"}
+SCHEDULES = {"weekly", "monthly"}
+SWHID_RE = re.compile(r"^swh:1:(cnt|dir|rev|rel|snp):[0-9a-f]{40}(;.*)?$")
 
 
 def validate_manifest(m):
@@ -171,7 +177,32 @@ def validate_manifest(m):
         probs.append("`ai.use` must be one of: " + ", ".join(sorted(AI_USES)))
     if isinstance(a, dict) and str(a.get("use", "")).lower() not in ("", "none") and not a.get("statement"):
         probs.append("`ai.statement` is required when AI was used")
+    kind = str(m.get("type", "reproduction")).lower()
+    if kind not in TYPES:
+        probs.append("`type` must be one of: " + ", ".join(sorted(TYPES)))
+    pv = m.get("previously")
+    if kind == "retro":
+        if not isinstance(pv, dict) or not pv.get("year") or not (pv.get("url") or pv.get("doi") or pv.get("note")):
+            probs.append("a `retro` article needs `previously:` with a `year:` and a `url:`, `doi:` or `note:`")
+    lv = m.get("living")
+    if lv is not None:
+        if not isinstance(lv, dict) or str(lv.get("schedule", "")).lower() not in SCHEDULES:
+            probs.append("`living.schedule` must be one of: " + ", ".join(sorted(SCHEDULES)))
+    ar = m.get("archive")
+    if ar is not None:
+        sw = ar.get("swhid") if isinstance(ar, dict) else None
+        if not sw or not SWHID_RE.match(str(sw).strip()):
+            probs.append("`archive.swhid` must be a Software Heritage ID like swh:1:dir:<40 hex>")
     return probs
+
+
+def swhid_resolves(swhid):
+    """True if Software Heritage has the object, False if not (yet), None if unknown."""
+    core = str(swhid).strip().split(";")[0]
+    if not SWHID_RE.match(core):
+        return False
+    s, _ = http("https://archive.softwareheritage.org/api/1/resolve/%s/" % core, accept="application/json")
+    return True if s == 200 else False if s == 404 else None
 
 
 def manifest_paths(m):
@@ -186,6 +217,23 @@ def _workflow(text):
     except yaml.YAMLError:
         return {}
     return w if isinstance(w, dict) else {}
+
+
+def workflow_triggers(workflow_text):
+    """The workflow's `on:` triggers as a dict (YAML 1.1 reads the key `on` as True)."""
+    w = _workflow(workflow_text)
+    on = w.get("on", w.get(True))
+    if isinstance(on, str):
+        return {on: None}
+    if isinstance(on, list):
+        return {x: None for x in on if isinstance(x, str)}
+    return on if isinstance(on, dict) else {}
+
+
+def workflow_schedules(workflow_text):
+    """The cron strings of a workflow's `schedule:` trigger."""
+    sch = workflow_triggers(workflow_text).get("schedule") or []
+    return [x["cron"] for x in sch if isinstance(x, dict) and isinstance(x.get("cron"), str)]
 
 
 def unpinned_images(workflow_text):

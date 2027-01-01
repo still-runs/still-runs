@@ -92,3 +92,60 @@ class Bib(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TypesLivingArchive(unittest.TestCase):
+    BASE = {"still-runs": 1, "original": {"doi": "10.1/x"}, "ai": {"use": "none"},
+            "reproduce": {"run": "r", "expected": "e", "check": "c", "workflow": "w"}, "article": {"source": "a"}}
+
+    def m(self, **kw):
+        d = dict(self.BASE); d.update(kw); return d
+
+    def test_default_type_ok(self):
+        self.assertEqual(srlib.validate_manifest(self.m()), [])
+
+    def test_bad_type(self):
+        self.assertTrue(any("`type`" in p for p in srlib.validate_manifest(self.m(type="novel"))))
+
+    def test_retro_needs_previously(self):
+        self.assertTrue(any("previously" in p for p in srlib.validate_manifest(self.m(type="retro"))))
+        self.assertEqual(srlib.validate_manifest(self.m(type="retro", previously={"year": 2020, "note": "blog"})), [])
+
+    def test_living(self):
+        self.assertEqual(srlib.validate_manifest(self.m(living={"schedule": "monthly"})), [])
+        self.assertTrue(srlib.validate_manifest(self.m(living={"schedule": "yearly"})))
+
+    def test_swhid(self):
+        ok = "swh:1:dir:" + "a" * 40
+        self.assertEqual(srlib.validate_manifest(self.m(archive={"swhid": ok})), [])
+        self.assertEqual(srlib.validate_manifest(self.m(archive={"swhid": ok + ";origin=https://github.com/a/b"})), [])
+        self.assertTrue(srlib.validate_manifest(self.m(archive={"swhid": "swh:1:dir:xyz"})))
+
+    def test_workflow_schedules(self):
+        wf = 'on:\n  push:\n  schedule:\n    - cron: "17 6 1 * *"\njobs: {}\n'
+        self.assertEqual(srlib.workflow_schedules(wf), ["17 6 1 * *"])
+        self.assertEqual(srlib.workflow_schedules("on: [push]\njobs: {}\n"), [])
+
+
+class Status(unittest.TestCase):
+    def setUp(self):
+        import status
+        self.s = status.summarise
+
+    def run_(self, day, concl):
+        return {"status": "completed", "conclusion": concl, "run_started_at": day + "T06:17:00Z", "html_url": "u" + day}
+
+    def test_none(self):
+        self.assertEqual(self.s([])["state"], "unknown")
+
+    def test_runs(self):
+        st = self.s([self.run_("2027-03-01", "success"), self.run_("2027-02-01", "failure")])
+        self.assertEqual(st["line"], "still runs as of 2027-03-01")
+
+    def test_broke(self):
+        st = self.s([self.run_("2027-03-01", "failure"), self.run_("2027-02-01", "success")])
+        self.assertEqual((st["state"], st["line"]), ("broke", "broke on 2027-03-01 (last passed 2027-02-01)"))
+
+    def test_cancelled_ignored(self):
+        st = self.s([{"status": "completed", "conclusion": "cancelled"}, self.run_("2027-02-01", "success")])
+        self.assertEqual(st["state"], "runs")

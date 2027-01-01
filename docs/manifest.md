@@ -5,6 +5,7 @@ so you never have to rename your directories.
 
 ```yaml
 still-runs: 1                  # manifest version (required)
+type: reproduction             # optional: reproduction (default) | retro | then-and-now
 
 original:                      # the paper you reproduce
   doi: 10.1063/1.166424        # a DOI, or `url:` if it has none
@@ -23,6 +24,16 @@ article:
   source: paper/article                # the article source directory
   pdf: paper/article/article.pdf       # optional: the built PDF
 
+living:
+  schedule: monthly                    # monthly | weekly: the workflow has a matching schedule: trigger
+
+archive:
+  swhid: swh:1:dir:<40 hex>            # Software Heritage ID of the code (required before publication)
+
+previously:                            # retro articles only: where it first appeared
+  year: 2020
+  url: https://...                     # or doi:, or note: when there is no link
+
 ai:
   use: code+prose                      # none | code | prose | code+prose
   statement: >                         # required unless none
@@ -32,4 +43,9 @@ ai:
 Every path must exist at the submitted commit. The gate looks for a completed,
 successful run of `workflow` (and of `job`, if given) for that exact commit.
 
-Full example: [examples/tisean-archive/still-runs.yml](../examples/tisean-archive/still-runs.yml).
+Full examples: [examples/tisean-archive/still-runs.yml](../examples/tisean-archive/still-runs.yml);
+in the demo-papers repo, demo 6 (then-and-now) and demo 7 (retro, with a
+Software Heritage ID).
+
+`living:` tells the gate to look for the `schedule:` trigger, and the site to
+show the latest scheduled run on the article page ("still runs as of ...").

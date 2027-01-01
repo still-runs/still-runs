@@ -88,6 +88,22 @@ def triage(body, author=None, local_manifest=None):
             else:
                 add("pass", "manifest", "%s is valid." % mpath)
         if isinstance(manifest, dict):
+            kind = str(manifest.get("type", "reproduction")).lower()
+            add("info", "type", {"retro": "Retro: a reproduction first written up elsewhere (%s)." % (manifest.get("previously") or {}).get("year", "?"),
+                                 "then-and-now": "Then and now: an old code against its modern edition."}.get(kind, "Reproduction."))
+            # Software Heritage: the code must be findable even if the repo goes away
+            sw = str((manifest.get("archive") or {}).get("swhid", "")).strip() if isinstance(manifest.get("archive"), dict) else ""
+            if not sw:
+                add("info", "archive", "No Software Heritage ID yet (`archive.swhid`); one is required before publication.")
+            else:
+                ok = srlib.swhid_resolves(sw)
+                if ok:
+                    add("pass", "archive", "%s is in the Software Heritage archive." % sw.split(";")[0])
+                elif ok is False:
+                    add("info", "archive", "%s is not archived yet: ask Software Heritage to save %s "
+                        "(https://archive.softwareheritage.org/save/) before publication." % (sw.split(";")[0], f["repo"].strip()))
+                else:
+                    add("info", "archive", "Could not check %s (network)." % sw.split(";")[0])
             s, tree = srlib.gh("repos/%s/git/trees/%s?recursive=1" % (repo, sha))
             paths = {t["path"] for t in (tree or {}).get("tree", [])}
             gone = [p for p in srlib.manifest_paths(manifest) if p.rstrip("/") not in paths]

@@ -4,13 +4,17 @@
 > Pilot (invited authors) from February 2027. Watch the repo or open a
 > discussion if you'd like to take part.
 
-**still-runs is a journal for reproductions of scientific code. It asks one
-question: does the old code still run?**
+**still-runs is a journal for reproductions of scientific code that keep
+checking themselves. It asks one question, does the old code still run?, and
+keeps asking: your CI reruns it every month, and the article shows the
+answer with a date.**
 
 **Reproducible science, in public, at scale.**
 
 You take a published paper and its code, rerun it today, and write up what came
-out the same and what didn't. The machines do every check a machine can do. One
+out the same and what didn't. Already did that somewhere else? Bring it in as
+a *retro* article. Modernised a classic? A *then and now* article shows it
+gives the same answers. The machines do every check a machine can do. One
 named human signs off on each paper. Articles get a DOI on Zenodo.
 
 AI help is welcome and must be disclosed. A human
@@ -49,6 +53,7 @@ Everything that isn't a published article happens here. Review is open: see
 | 4. AI review | bot, minutes | Claims vs outputs vs the original paper. With its model and [prompt](review/prompt.md) disclosed. |
 | 5. Sign-off | one human | Is the question worth asking, are the claims fair, is anything hidden? Never an author of the paper. |
 | 6. Publish | bot | Zenodo DOI, listed on the site. |
+| 7. Keep checking | your CI, monthly | A scheduled rerun; the article shows "still runs as of <date>" or when it broke ([tools/status.py](tools/status.py)). |
 
 ## The rules
 

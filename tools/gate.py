@@ -38,6 +38,15 @@ def gate(repo, sha, manifest):
         add("fix", "pinned images", "Pin these images by @sha256 digest: " + ", ".join(imgs[:6]) + ".")
     else:
         add("pass", "pinned images", "No unpinned images pulled by the workflow.")
+    crons = srlib.workflow_schedules(text)
+    if manifest.get("living"):
+        if crons:
+            add("pass", "living", "Reruns on a schedule (%s), so the article can show whether it still runs." % ", ".join(crons[:3]))
+        else:
+            add("fix", "living", "`living.schedule` is declared but %s has no `schedule:` trigger." % wf)
+    else:
+        add("info", "living", "No scheduled rerun. Add a `schedule:` trigger and `living:` to the manifest, "
+            "so the article can keep showing whether the code still runs.")
     acts = srlib.uses_unpinned_actions(text)
     if acts:
         add("info", "actions", "Third-party actions not pinned to a commit SHA: " + ", ".join(acts[:6]) + ".")

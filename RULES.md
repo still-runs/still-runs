@@ -8,7 +8,17 @@ the release that reviewed it.
 Reproductions of published scientific results that come with code: you rerun
 the original paper's computations (with its code, or your own reimplementation)
 and report what came out the same and what didn't. Negative and partial results
-are welcome. Out of scope for now: work that needs data that can't be shared,
+are welcome.
+
+Three article types (`type:` in the manifest):
+
+- **reproduction** (the default): rerun a published paper's computations today.
+- **retro**: a reproduction you already did and wrote up elsewhere (a README,
+  a blog post, a report), brought in so it keeps checking itself. Say where it
+  first appeared (`previously:`). The article can be short.
+- **then-and-now**: an old code against its modern edition (a Fortran 77
+  library rewritten in modern Fortran, say), run side by side on the original
+  test problems and compared digit by digit. Out of scope for now: work that needs data that can't be shared,
 GPUs, or more than about 6 hours of CI time.
 
 ## What your repository must have, at the submitted commit
@@ -27,9 +37,27 @@ GPUs, or more than about 6 hours of CI time.
 6. **The article source**, built with the template in [`template/`](template)
    (or compatible), and its PDF.
 7. **A licence** for the code and text, and the original's licence if you
-   redistribute its code.
+   redistribute its code. Don't put code in the repository that you may not
+   redistribute (Numerical Recipes, for example): reimplement it, or use an
+   open equivalent, and say so.
 8. **An AI statement**: none, code, prose, or both, and how. A human author
    owns the conclusions.
+9. **A scheduled rerun** (`living:` in the manifest, and a `schedule:` trigger,
+   monthly or weekly, on the workflow in 5), before publication. This is what
+   "still runs" means.
+10. **A Software Heritage ID** for the code (`archive.swhid`), before
+    publication. Ask Software Heritage to save your repository
+    (https://archive.softwareheritage.org/save/); for a git directory or
+    commit, the ID is its git hash, so you can write it down before they do.
+
+## Still runs?
+
+After publication your workflow keeps rerunning on its schedule. The journal
+still never runs your code: it reads the latest scheduled run, and the article
+page shows "still runs as of <date>", or "broke on <date> (last passed
+<date>)". A break is not a retraction. It is a dated finding about how the
+code aged, and you can answer it with a fix or a note. If the runner itself
+goes away, that is recorded too.
 
 ## The process
 

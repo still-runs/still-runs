@@ -37,3 +37,12 @@ table.evidence td:first-child { font-weight: 700; white-space: nowrap; width: 11
 @media (max-width: 560px) { table.evidence td:first-child { white-space: normal; width: auto; } }
 h1.article-title { font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.01em; }
 .nav { margin-top: 1.5rem; }
+.kind { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; border: 1px solid var(--muted); color: var(--muted); padding: 0 .35rem; margin-right: .4rem; vertical-align: .1em; }
+.st { font-size: .85rem; color: var(--muted); }
+.st::before { content: "● "; }
+.st-runs, .st-runs a { color: #7fd67f; }
+.st-broke, .st-broke a { color: var(--accent); }
+.who-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 1rem 0; }
+.who-grid div { border: 1px solid var(--rule); padding: .8rem .9rem; font-size: .92rem; }
+.who-grid b { display: block; color: var(--accent); margin-bottom: .3rem; }
+ul.points { padding-left: 1.1rem; } ul.points li { margin: 0 0 .8rem; }

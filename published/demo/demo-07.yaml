@@ -1,0 +1,22 @@
+# DEMO ONLY: a test publication for developing the site. Not a real paper; no DOI.
+id: demo-07-percolation-retro
+demo: true
+type: retro
+title: "[Rp] Site percolation threshold on the square lattice, rerun in 2027"
+authors: [demo-author]
+date: 2027-01-01
+rules: v0.4.0-dev
+original:
+  citation: "M. E. J. Newman and R. M. Ziff, Efficient Monte Carlo algorithm and high-precision results for percolation, Phys. Rev. Lett. 85, 4104-4107 (2000)."
+  doi: 10.1103/PhysRevLett.85.4104
+abstract: >
+  A reproduction first written up in a 2020 blog post (fictional), brought in
+  so that it keeps checking itself. The unchanged 2009 C code, rebuilt with
+  today's compiler, gives the same p_c(L) to four digits at L = 32, 64 and
+  128. The code is cited by its Software Heritage ID, and the rerun repeats
+  every month.
+article_url: https://github.com/still-runs/demo-papers/blob/de649f096ff0b3cd62ec8200907f9ceb653a069d/demo-07-percolation-retro/article/article.md
+repo: still-runs/demo-papers
+sha: de649f096ff0b3cd62ec8200907f9ceb653a069d
+workflow: .github/workflows/demo-07.yml
+swhid: swh:1:dir:a67b14b7a41a4a26217597a459c9e60aef87763f
