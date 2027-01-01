@@ -4,9 +4,9 @@
 
 ## Problem
 
-- ReScience C: about 30 submissions since late Oct 2026, almost none triaged
-  since early Nov. Published 1 (2024), 7 (2025), 2 (2026). The editor asks
-  submitters for 2 reviews first. Labels "AI: Code" and "AI: Prose" exist.
+- Journals run by volunteers, ReScience C among them, now receive many more
+  submissions, and many are AI-assisted. ReScience C has built open, code-first
+  replication publishing since 2015. The aim here is to help carry the load.
 - arXiv: 40,363 submissions in Sept 2026 (20,569 in Sept 2024), almost 9,000
   support tickets; two new submissions per submitter per month since 1 Oct 2026.
 - curl ended its bug bounty (31 Jan 2026): confirmed reports fell below 5%.
@@ -45,8 +45,8 @@ doesn't depend on a cache.
 | 5. Publish: tag, Zenodo DOI, PDF | editor + bot | minutes | DOI |
 
 Rules: AI use disclosed (code / prose / both); one submission per author per
-month; each submitter reviews one other submission (smaller than ReScience's
-two, because the machine does more of the review).
+month; each submitter reviews one other submission (the machine does part of
+the review).
 
 ## Phases
 
